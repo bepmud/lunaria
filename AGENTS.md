@@ -38,12 +38,13 @@
 
 | Запуск двойным щелчком | Назначение |
 | --- | --- |
-| `C:\VibeCode\CardTest\Играть.cmd` | Сервер и Edge на `http://127.0.0.1:3210`. При передаче URL аргументом открывает только клиент. |
+| `C:\VibeCode\CardTest\Играть.cmd` | Онлайн-версия через Edge App Mode на `https://lunaria-olgr.onrender.com/`. При передаче URL аргументом открывает указанный клиент. |
+| `C:\VibeCode\CardTest\Локально.cmd` | Локальный SQLite-сервер и Edge на `http://127.0.0.1:3210`. |
 | `C:\VibeCode\CardTest\Сеть.cmd` | Сервер на `0.0.0.0:3210`. Друг на той же доверенной сети открывает адрес `Join:` из консоли хоста. |
 | `C:\VibeCode\CardTest\Управление.cmd` | Локальное меню импорта и назначения модераторов на компьютере с БД. |
 | `C:\VibeCode\CardTest\Импорт.cmd` | Графический импорт в существующую БД. При первом запуске сначала открой обновлённую игру для создания схемы. |
 
-Обычный и сетевой серверы не запускай одновременно на одном порту. Обновляя версию, сначала останови старый сервер. HTTP без TLS не предназначен для публичного интернета. `HOST`, `PORT` читаются при прямом запуске Node; `SECURE_COOKIE=1` включает атрибут Secure, но не настраивает HTTPS.
+`Играть.cmd` по умолчанию открывает онлайн-версию: каждый компьютер входит в общий Supabase-каталог через HTTPS, а cookies разделены по онлайн-домену. Для старого локального режима используй `Локально.cmd`; обычный и сетевой серверы не запускай одновременно на одном порту. Обновляя локальную версию, сначала останови старый сервер. HTTP без TLS не предназначен для публичного интернета. `HOST`, `PORT` читаются при прямом запуске Node; `SECURE_COOKIE=1` включает атрибут Secure, но не настраивает HTTPS.
 
 Проверки без рабочей БД в PowerShell:
 
@@ -148,6 +149,7 @@ node 'C:\VibeCode\CardTest\manage.mjs' revoke 'НикИгрока'
 - Render first deploy showed `127.0.0.1`; bind was fixed and pushed in `a264cc7`. Follow-up screenshot confirmed `959d410` starts at `0.0.0.0:10000`, but that deployment failed after the startup line. Public GET `/` currently serves the Lunaria HTML; the browser game still stays on loading.
 - Supabase current API-key documentation says new `sb_secret_` keys belong in `apikey`, not `Authorization: Bearer`. Removed Bearer usage from RPC, login-credential and image calls; test now asserts the header is absent. Deploy and verify `--check`/browser state next.
 - Deploy `a128471` is Live and public GET `/` works. Browser state response showed missing `thresholds`, `roster`, and `online`; adapter now supplies compatibility defaults so the existing client can render. Added regression test; deploy next.
+- Online-first Windows client: `Играть.cmd` now opens the live HTTPS service in Edge App Mode; local SQLite launch moved to `Локально.cmd`. Online URL currently `https://lunaria-olgr.onrender.com/`.
 - Не подтверждалось подключение второго физического ПК. Нет публичного развёртывания, установщика и тестов на большом каталоге. Поиск и страницы по 30 карт клиентские; при смене ревизии приходит весь каталог.
 - Открытые решения: гости сейчас могут навсегда занять карту даже при потере cookie; модератор может одобрить свою заявку. Обсуди с владельцем проекта требования к регистрации, возврату бесхозных карт и независимой проверке до публичного запуска.
 - Идеи, **не реализованы и не утверждены как следующий этап**: жалобы, история уведомлений, обмены и история владения, валюта, рынок, ценность по желаниям, расширенные профили, упаковка для Windows. Не возвращай переработку дубликатов: она противоречит уникальному владению.
