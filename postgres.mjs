@@ -124,7 +124,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
     try{const status=await preflight();console.log(`Supabase RPC доступен; карточек: ${status.cards}. Данные не изменены.`);}
     catch(error){console.error(`Проверка Supabase не пройдена: ${error.message}`);process.exitCode=1;}
   }else{
-  const port=Number(process.env.PORT||3210),host=process.env.HOST||'127.0.0.1';
+  const port=Number(process.env.PORT||3210),host=process.env.HOST||'0.0.0.0';
   postgresGame().listen(port,host,()=>console.log(`Lunaria PostgreSQL: http://${host}:${port}`));
   }
 }
