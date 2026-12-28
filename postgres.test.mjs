@@ -54,6 +54,17 @@ test('PostgreSQL HTTP adapter creates a guest and forwards game actions',async t
   assert.match(calls[0].body.payload.token,/^[a-f0-9]{64}$/);
 });
 
+test('State response supplies fields required by the browser client',async t=>{
+  const server=postgresGame({config:{url:'https://example.test',key:'server-key'},rpc:async()=>({period:100,rolls:[],collection:[],wishes:[],claimed:-1,picked:null,player:'Гость · ABC123',registered:false,revision:0,liked:[],catalog:[],submissions:[],queue:[],chat:[],leaders:[],canClaim:true,rollReset:1,claimReset:1,now:0})});
+  server.listen(0,'127.0.0.1');await once(server,'listening');t.after(()=>server.close());
+  const response=await fetch(`http://127.0.0.1:${server.address().port}/state`,{method:'POST',headers:{'X-Game':'1'}});
+  const state=await response.json();
+  assert.equal(response.status,200);
+  assert.deepEqual(state.thresholds,[5,15,30,60,100]);
+  assert.deepEqual(state.roster,['Гость · ABC123']);
+  assert.equal(state.online,1);
+});
+
 test('Registration, login with stored salt and logout use safe cookie transitions',async t=>{
   const calls=[],salt=randomBytes(32).toString('hex'),password='correct-horse';
   const verifier=(await scrypt(password,salt,64)).toString('hex');

@@ -111,7 +111,7 @@ export function postgresGame(options={}){
       if(nextCookie&&!result.code&&!result.error)setCookie(nextCookie);
       if(fresh&&!result.code&&!result.error)setCookie(raw);
       if(result.error&&!result.code) return send(409,result);
-      return send(code,result);
+      return send(code,{...result,thresholds:result.thresholds||[5,15,30,60,100],roster:result.roster||[result.player].filter(Boolean),online:result.online??(result.player?1:0)});
     }catch(error){console.error(error);return send(500,{message:'Ошибка PostgreSQL-сервера.'});}
   });
   return server;
