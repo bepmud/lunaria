@@ -19,7 +19,8 @@ test('RPC client uses the server key and sends the single JSON payload',async()=
   });
   assert.deepEqual(await rpc({action:'state',token:'abc'}),{ok:true});
   assert.equal(request.url,'https://example.test/rest/v1/rpc/lunaria_game');
-  assert.equal(request.options.headers.Authorization,'Bearer server-key');
+  assert.equal(request.options.headers.apikey,'server-key');
+  assert.equal(request.options.headers.Authorization,undefined);
   assert.deepEqual(JSON.parse(request.options.body),{payload:{action:'state',token:'abc'}});
 });
 

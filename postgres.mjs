@@ -19,7 +19,7 @@ function config(env=process.env){
 export function rpcClient({url,key},fetcher=fetch){
   const endpoint=`${url.replace(/\/$/,'')}/rest/v1/rpc/lunaria_game`;
   return async payload=>{
-    const response=await fetcher(endpoint,{method:'POST',headers:{'Content-Type':'application/json',apikey:key,Authorization:`Bearer ${key}`},body:JSON.stringify({payload})});
+    const response=await fetcher(endpoint,{method:'POST',headers:{'Content-Type':'application/json',apikey:key},body:JSON.stringify({payload})});
     let data;
     try{data=await response.json();}catch{data={};}
     if(!response.ok) throw Error(data.message||`PostgreSQL RPC: HTTP ${response.status}`);
@@ -62,7 +62,7 @@ export function postgresGame(options={}){
       if(image&&req.method==='GET'){
         if(!cookie) return send(404,{});
         const data=await options.image?.(digest(cookie),Number(image[1]))||await (async()=>{
-          const response=await (options.fetcher||fetch)(`${url}/rest/v1/rpc/lunaria_image`,{method:'POST',headers:{'Content-Type':'application/json',apikey:key,Authorization:`Bearer ${key}`},body:JSON.stringify({session_hash:digest(cookie),image_id:Number(image[1])})});
+          const response=await (options.fetcher||fetch)(`${url}/rest/v1/rpc/lunaria_image`,{method:'POST',headers:{'Content-Type':'application/json',apikey:key},body:JSON.stringify({session_hash:digest(cookie),image_id:Number(image[1])})});
           return response.ok?Buffer.from(await response.text().then(v=>JSON.parse(v)||''),'base64'):null;
         })();
         if(!data?.length) return send(404,{});
@@ -95,7 +95,7 @@ export function postgresGame(options={}){
         if(!/^[а-яёa-z0-9_]{3,18}$/i.test(name)||typeof input.password!=='string'||input.password.length<8||input.password.length>128) return send(400,{message:'Ник: 3–18 букв, цифр или _. Пароль: 8–128 символов.'});
         const next=secret();
         if(req.url==='/login'){
-          const credentials=await (options.credentials|| (async login=>{const r=await (options.fetcher||fetch)(`${url}/rest/v1/rpc/lunaria_credentials`,{method:'POST',headers:{'Content-Type':'application/json',apikey:key,Authorization:`Bearer ${key}`},body:JSON.stringify({login_name:login})});return r.ok?r.json():null;}))(name.toLowerCase());
+          const credentials=await (options.credentials|| (async login=>{const r=await (options.fetcher||fetch)(`${url}/rest/v1/rpc/lunaria_credentials`,{method:'POST',headers:{'Content-Type':'application/json',apikey:key},body:JSON.stringify({login_name:login})});return r.ok?r.json():null;}))(name.toLowerCase());
           if(!credentials) return send(400,{message:'Проверь ник и пароль.'});
           const verifier=await derive(input.password,credentials.salt,64);
           if(!timingSafeEqual(Buffer.from(credentials.verifier,'hex'),verifier)) return send(400,{message:'Проверь ник и пароль.'});
