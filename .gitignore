@@ -1,0 +1,4 @@
+game.sqlite*
+.env
+.env.*
+supabase/.temp/

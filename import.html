@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lunaria · Импорт</title>
+<link rel="stylesheet" href="/style.css">
+<header><b>☾ LUNARIA</b><strong id="mode">Импорт в игровой каталог</strong></header>
+<main>
+  <details class="box" id="rarity"><summary>Управление карточками и редкостью</summary>
+    <p>Открой карточку для редактирования. «Авто» учитывает лайки. Пауза блокирует выпадение и клайм, но не меняет владельца.</p>
+    <form class="actions" id="lookup"><input id="term" placeholder="Имя, тайтл или номер карты" aria-label="Поиск карты"><button>Найти</button></form>
+    <p id="rankNotice" role="status"></p><div id="rankList"></div>
+  </details>
+  <h2>Добавить персонажей</h2>
+  <p>Все новые карты начинают с обычной редкости. Изображения добавляют владельцы карт.</p>
+  <fieldset class="box" id="source">
+    <nav><button data-kind="mal" class="active">MyAnimeList</button><button data-kind="tsv">Таблица TSV</button><button data-kind="json">JSON Jikan</button></nav>
+    <div id="mal">
+      <form class="actions" id="find"><input id="query" placeholder="Название аниме" aria-label="Название аниме" required minlength="2" maxlength="100"><button>Найти через Jikan</button></form>
+      <div id="results"></div>
+      <label>ID тайтлов через пробел, до 20 за раз<input id="ids" placeholder="Например: 1 20"></label>
+    </div>
+    <div id="local" hidden>
+      <p id="help"></p>
+      <label id="titleLabel" hidden>Название тайтла<input id="title" maxlength="300"></label>
+      <input id="file" type="file" aria-label="Файл с персонажами">
+    </div>
+    <div class="actions"><button class="primary" id="previewBtn">Предпросмотр</button></div>
+  </fieldset>
+  <p id="notice" role="status">До подтверждения база не изменится.</p>
+  <section class="box" hidden id="review">
+    <h2 id="totals"></h2>
+    <p>При совпадении ID остаются прежние имя и ранг. ID из TSV и MyAnimeList считаются разными.</p>
+    <div class="caption"><button id="all">Выбрать всё</button><strong id="count" aria-live="polite"></strong><button id="none">Снять всё</button></div>
+    <div class="caption"><button id="back">← Назад</button><small id="page"></small><button id="forward">Далее →</button></div>
+    <table><thead><tr><th>Выбор</th><th>Действие</th><th>ID</th><th>Имя</th><th>Тайтл</th><th>Ранг</th></tr></thead><tbody id="rows"></tbody></table>
+    <div class="actions"><button id="cancel">Отменить</button><button class="primary" id="apply">Подтвердить импорт</button></div>
+  </section>
+</main>
+<script type="module" src="/import.mjs"></script>
+</html>

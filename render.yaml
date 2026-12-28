@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: lunaria-game
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: node --check postgres.mjs
+    startCommand: node postgres.mjs
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SECURE_COOKIE
+        value: "1"

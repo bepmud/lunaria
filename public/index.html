@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lunaria · Звёздные хранители</title>
+<link rel="stylesheet" href="/style.css">
+<header><b>☾ LUNARIA</b><nav><button data-tab="game" class="active">✧ Роллы</button><button id="album" data-tab="collection">Коллекция <span id="total"></span></button><button data-tab="catalog">☆ Желания</button><button id="online" data-tab="club">В сети</button></nav><button id="profile" data-tab="account">Профиль</button></header>
+<main>
+  <section id="game">
+    <div class="stage">
+      <div class="orbit"><div id="card"></div></div>
+      <div class="panel">
+        <div id="tag"></div><h1 id="name">Lunaria</h1><p id="desc">Загружаем колоду…</p>
+        <div id="rollLike"></div>
+        <div class="stats"><div>Роллы <strong id="left"></strong><time id="rollTime"></time></div><div>Клайм <strong id="claimLeft"></strong><time id="claimTime"></time></div></div>
+        <div class="actions"><button id="roll" disabled>✦ Ролл</button><button id="claim" disabled>♡ Забрать</button></div>
+        <small id="hint"></small>
+      </div>
+    </div>
+    <div class="caption"><h2>История роллов</h2><small>Выбери карту до сброса часа</small></div>
+    <div id="history"></div>
+  </section>
+  <section id="collection" hidden><h2>Моя коллекция</h2><p id="summary"></p><div id="grid"></div></section>
+  <section id="catalog" hidden><h2>Каталог персонажей</h2><p id="pool"></p>
+    <input type="search" id="search" placeholder="Поиск по персонажу или тайтлу">
+    <div class="caption"><button id="prev">← Назад</button><small id="page"></small><button id="next">Далее →</button></div>
+    <div id="catalogGrid"></div></section>
+  <dialog id="editor"><h2 id="editing"></h2><canvas id="preview" width="480" height="660"></canvas>
+    <p>JPG, PNG или WebP до 8 МБ. Кадр по центру. Загружай только изображения, которые разрешено публиковать.</p>
+    <input id="file" type="file" accept="image/jpeg,image/png,image/webp">
+    <div class="actions"><button id="cancel">Отмена</button><button class="primary" disabled id="submitImage">На проверку</button></div>
+  </dialog>
+  <section id="club" hidden>
+    <div class="columns">
+      <div class="box"><h2>Общий чат</h2><div id="messages" role="log"></div>
+        <form id="talk"><input id="message" maxlength="240" required aria-label="Сообщение"><button class="primary" id="send">Отправить</button></form>
+      </div>
+      <aside><div class="box"><h2>Сейчас в игре</h2><div id="roster"></div></div>
+        <div class="box"><h2>Топ коллекций</h2><small>По количеству карт у зарегистрированных игроков</small><ol id="leaders"></ol></div></aside>
+    </div>
+  </section>
+  <section id="account" hidden><div class="box account">
+    <h2 id="identity"></h2><p id="details"></p>
+    <form id="auth">
+      <p>Регистрация сохранит текущие карты и роллы. При входе в другой профиль загрузится его прогресс вместо гостевого.</p>
+      <label>Ник<input id="nickname" required minlength="3" maxlength="18" autocomplete="username"></label>
+      <label>Пароль<input id="password" type="password" required minlength="8" maxlength="128" autocomplete="current-password" placeholder="От 8 символов"></label>
+      <div class="actions"><button value="login">Войти</button><button value="register" class="primary">Регистрация</button></div>
+    </form><button id="logout" hidden>Выйти из аккаунта</button>
+  </div><div id="moderation" hidden><h2>Модерация иллюстраций</h2><div id="queue"></div></div></section>
+  <div role="status" id="status"></div>
+</main>
+<script type="module" src="/app.mjs"></script>
+</html>
